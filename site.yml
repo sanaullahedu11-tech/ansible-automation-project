@@ -1,0 +1,15 @@
+---
+- name: Configure Docker Server
+  hosts: docker_servers
+  become: true
+
+  roles:
+    - docker
+
+
+- name: Configure Nginx Server
+  hosts: nginx_servers
+  become: true
+
+  roles:
+    - nginx

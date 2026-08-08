@@ -1,0 +1,7 @@
+---
+- name: Configure Docker Server
+  hosts: docker_servers
+  become: true
+
+  roles:
+    - docker

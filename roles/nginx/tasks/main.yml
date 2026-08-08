@@ -1,0 +1,16 @@
+---
+- name: Install Nginx
+  apt:
+    name: "{{ nginx_package }}"
+    state: present
+    update_cache: true
+
+- name: Start Nginx
+  service:
+    name: "{{ nginx_service }}"
+    state: started
+
+- name: Enable Nginx at boot
+  service:
+    name: "{{ nginx_service }}"
+    enabled: true

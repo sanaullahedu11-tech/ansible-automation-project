@@ -1,0 +1,19 @@
+---
+- name: Create DevOps user
+  hosts: all
+  become: true
+
+  tasks:
+
+    - name: Create devops user
+      user:
+        name: devops
+        shell: /bin/bash
+        create_home: true
+        state: present
+
+    - name: Add devops user to sudo group
+      user:
+        name: devops
+        groups: sudo
+        append: true
